@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Visual AI</title>
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; margin: 0; }
+      header { padding: 12px 16px; font-weight: 600; border-bottom: 1px solid #eee; }
+      .content { padding: 16px; }
+      .bubble { background:#f5f5f7; padding:12px 14px; border-radius:12px; margin-bottom:10px; }
+      .row { display:flex; gap:8px; margin-top:12px; }
+      input[type="text"] { flex:1; padding:10px; border:1px solid #ddd; border-radius:8px; }
+      button { padding:10px 14px; border:0; border-radius:8px; background:#1f6feb; color:white; cursor:pointer; }
+      button:hover { opacity:0.95; }
+      .hint { color:#666; font-size:12px; margin-top:8px; }
+    </style>
+  </head>
+  <body>
+    <header>Visual AI</header>
+    <div class="content">
+      <div class="bubble">Press <b>Shift + Space</b> anytime to show/hide me.</div>
+      <div class="row">
+        <input id="q" type="text" placeholder="Type here… (AI coming soon)" />
+        <button onclick="echo()">Send</button>
+      </div>
+      <div class="hint">This is the shell. Next we’ll plug in the AI and then screen-capture.</div>
+      <div id="log" style="margin-top:14px;"></div>
+    </div>
+    <script>
+      function echo() {
+        const q = document.getElementById('q');
+        const log = document.getElementById('log');
+        if (!q.value.trim()) return;
+
+        const you = document.createElement('div');
+        you.className = 'bubble';
+        you.textContent = 'You: ' + q.value;
+        log.appendChild(you);
+
+        const ai = document.createElement('div');
+        ai.className = 'bubble';
+        ai.textContent = 'AI: (placeholder) I heard -> ' + q.value;
+        log.appendChild(ai);
+
+        q.value = '';
+        log.scrollTop = log.scrollHeight;
+      }
+    </script>
+  </body>
+</html>
